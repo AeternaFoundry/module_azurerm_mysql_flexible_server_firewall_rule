@@ -40,6 +40,22 @@ EOT
     ])
     error_message = "[from resourcegroups.ValidateName: invalid when len(value) == 0]"
   }
-  # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.mysql_flexible_server_firewall_rules : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.mysql_flexible_server_firewall_rules : (
+        (length(v.server_name) >= 3 && length(v.server_name) <= 63) && (can(regex("^[a-z0-9]([a-z0-9-]+[a-z0-9])?$", v.server_name)))
+      )
+    ])
+    error_message = "all of: must be between 3 and 63 characters; must only contains numbers, lowercase characters and '-'"
+  }
+  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 

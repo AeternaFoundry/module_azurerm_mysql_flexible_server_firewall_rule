@@ -68,6 +68,6 @@ EOT
     ])
     error_message = "all of: must be between 3 and 63 characters; must only contains numbers, lowercase characters and '-'"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
